@@ -1,4 +1,5 @@
-public class CalculatorEngine {
+public class CalculatorEngine implements Calculator {
+    @Override
     public long calculate(long left, String op, long right) {
         switch (op) {
             case "+":

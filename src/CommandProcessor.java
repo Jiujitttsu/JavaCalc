@@ -1,10 +1,10 @@
 public class CommandProcessor {
-    private final CalculatorEngine engine;
+    private final Calculator calculator;
     private final NumberFormatter formatter;
     private Mode mode = Mode.DEC;
 
-    public CommandProcessor(CalculatorEngine engine, NumberFormatter formatter) {
-        this.engine = engine;
+    public CommandProcessor(Calculator calculator, NumberFormatter formatter) {
+        this.calculator = calculator;
         this.formatter = formatter;
     }
 
@@ -64,7 +64,7 @@ public class CommandProcessor {
         }
 
         try {
-            long result = engine.calculate(left, parts[2], right);
+            long result = calculator.calculate(left, parts[2], right);
             return "Result in current mode: " + formatter.formatByMode(result, mode)
                     + System.lineSeparator()
                     + formatter.formatAllBases(result);
